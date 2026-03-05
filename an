@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# Entry point
+
+# If param is not provided or starts with "-" (expected "--help", "-h").
+if [[ -z $1 ]] || [[ $1 == -* ]]
+then
+  ansible_wrapper="usage"
+
+elif [[ "$1" == "doc" ]]
+then
+  ansible_wrapper="doc"
+
+  # Prevent passing the first param "doc" to wrapper. All remaining params are
+  # considered `ansible-doc` options.
+  shift
+
+else
+  # TODO
+  ansible_wrapper="playbook"
+fi
+
+anroot="$(cd $(dirname $(readlink -f $BASH_SOURCE[0])) && pwd)"
+
+"$anroot/run/$ansible_wrapper" $@
