@@ -1,25 +1,25 @@
 #!/bin/bash
 
-# Entry point
+# Entry point. Selects a runner and forwards params to.
 
-# If param is not provided or starts with "-" (expected "--help", "-h").
+# If no params or first param starts with "-" (expected "--help", "-h").
 if [[ -z $1 ]] || [[ $1 == -* ]]
 then
-  ansible_wrapper="usage"
+  readonly runner="usage"
 
 elif [[ "$1" == "doc" ]]
 then
-  ansible_wrapper="doc"
+  readonly runner="doc"
 
-  # Prevent passing the first param "doc" to wrapper. All remaining params are
-  # considered `ansible-doc` options.
+  # Prevent passing the first param "doc" to runner. All remaining params are
+  # considered `ansible-doc` options and will be forwarded.
   shift
 
 else
-  # TODO
-  ansible_wrapper="playbook"
+  readonly runner="playbook"
 fi
 
-anroot="$(cd $(dirname $(readlink -f $BASH_SOURCE[0])) && pwd)"
+readonly anroot="$(cd $(dirname $(readlink -f $BASH_SOURCE[0])) && pwd)"
+export anroot
 
-"$anroot/run/$ansible_wrapper" $@
+"$anroot/run/$runner" $@

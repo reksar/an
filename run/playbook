@@ -1,0 +1,75 @@
+#!/bin/bash
+
+# The Ansible wrapper to run a specified playbook:
+#
+#   run/playbook [playbook] {remote}
+#
+# The first required param is a path to a [playbook] YAML file.
+#
+# If the second param is in format of connection to a {remote} host, it will be
+# converted into the related Ansible SSH connection params. The {remote} can be
+# set as:
+#
+#   <user>@<host>:<port> {--private-key=<path>}
+#
+# If no SSH `--private-key` is provided, will ask for SSH password.
+#
+# Uses the .become file or asks for become password.
+
+. "$anroot/lib/ansible.sh"
+
+
+# At least one param is required.
+readonly playbook="$1"
+
+if [[ ! -f "$playbook" ]]
+then
+  ERR "Ansible playbook is not found: '$playbook'!"
+  exit 1
+fi
+
+
+# Connection {{{
+readonly remote="${2:-}"
+
+if [[ -z $remote ]]
+then
+  readonly connection="--connection=local --inventory=localhost,"
+else
+
+  if [[ "$remote" == *@* ]]
+  then
+    readonly user="${remote%%@*}"
+  else
+    ERR "Cannot parse the user for SSH connection."
+    exit 1
+  fi
+
+  readonly host="${remote##*@}"
+  readonly auth="${3:---ask-pass}"
+
+  readonly connection="--connection=ssh --inventory=$host, --user=$user $auth"
+fi
+# Connection }}}
+
+
+# Become password {{{
+# Will use a become password from this file, otherwise will ask for password.
+readonly passfile="$anroot/.become"
+
+if [[ -f "$passfile" ]]
+then
+
+  # Ensure permissions.
+  [[ $(stat --format="%a" "$passfile") -ne 600 ]] && chmod 600 "$passfile"
+
+  readonly become="--become-password-file $passfile"
+else
+  readonly become="--ask-become-pass"
+fi
+# Become password }}}
+
+
+INFO "Running the Ansible playbook '$playbook'."
+
+ensure_ansible && ansible-playbook $become $connection "$playbook"
