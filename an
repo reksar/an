@@ -1,31 +1,31 @@
 #!/bin/bash
 
-# Entry point. Selects a runner and forwards params to.
+# Entry point. Selects a wrapper script and forwards params to.
 
 # If no params or first param starts with "-" (expected "--help", "-h").
 if [[ -z $1 ]] || [[ $1 == -* ]]
 then
-  readonly runner="usage"
+  readonly wrapper="usage"
 
 # Call to Ansible docs and forward params to.
 elif [[ "$1" == "doc" ]]
 then
-  readonly runner="doc"
+  readonly wrapper="doc"
 
-  # Prevent forwarding the first param "doc" to runner. All remaining params
+  # Prevent forwarding the first param "doc" to wrapper. All remaining params
   # will be forwarded to `ansible-doc`.
   shift
 
 # List available roles.
 elif [[ "$1" == "roles" ]]
 then
-  readonly runner="roles"
+  readonly wrapper="roles"
 
 else
-  readonly runner="playbook"
+  readonly wrapper="playbook"
 fi
 
 readonly anroot="$(cd $(dirname $(readlink -f $BASH_SOURCE[0])) && pwd)"
 export anroot
 
-"$anroot/run/$runner" $@
+"$anroot/wrappers/$wrapper" $@
