@@ -7,13 +7,19 @@ if [[ -z $1 ]] || [[ $1 == -* ]]
 then
   readonly runner="usage"
 
+# Call to Ansible docs and forward params to.
 elif [[ "$1" == "doc" ]]
 then
   readonly runner="doc"
 
-  # Prevent passing the first param "doc" to runner. All remaining params are
-  # considered `ansible-doc` options and will be forwarded.
+  # Prevent forwarding the first param "doc" to runner. All remaining params
+  # will be forwarded to `ansible-doc`.
   shift
+
+# List available roles.
+elif [[ "$1" == "roles" ]]
+then
+  readonly runner="roles"
 
 else
   readonly runner="playbook"

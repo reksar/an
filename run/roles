@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# List available roles and roles inside collections.
+
+anroot="$(cd "$(dirname $(readlink -f "$BASH_SOURCE[0]"))/.." && pwd)"
+
+. "$anroot/lib/ansible.sh"
+
+ensure_ansible
+ansible-galaxy role list
+ansible-doc --type role --list | grep --invert-match '^\s'

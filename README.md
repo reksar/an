@@ -1,4 +1,6 @@
-The Ansible wrapper for running a playbook ~~or role~~ (TODO):
+The Ansible wrapper for running a playbook ~~or role~~ (TODO).
+
+Run a playbook:
 
 ```bash
 an [palybook] {<user>@<host>:<port> {--private-key=<path>}}
@@ -11,6 +13,13 @@ The second optional param describes a remote SSH connection. If no SSH
 
 May ask for *become* password, or you can put it to the `.become` file at the
 project root.
+
+# Ansible roles
+
+`an roles` lists available single roles in the Ansible galaxy and documented
+roles in collections.
+
+Use roles within a collection or from Ansible galaxy.
 
 # Ansible docs
 
