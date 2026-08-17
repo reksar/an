@@ -1,8 +1,6 @@
 #!/bin/bash
 
-# List available roles and roles inside collections.
-
-anroot="$(cd "$(dirname $(readlink -f "$BASH_SOURCE[0]"))/.." && pwd)"
+# List available single roles and roles inside collections.
 
 . "$anroot/lib/ansible.sh"
 

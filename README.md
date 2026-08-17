@@ -1,34 +1,39 @@
 The Ansible wrapper for running a playbook ~~or role~~ (TODO).
 
-Run a playbook:
+Run a bundle of Ansible tasks:
 
 ```bash
-an [palybook] {<user>@<host>:<port> {--private-key=<path>}}
+an <playbook> [remote]
 ```
 
-The first required param is a path to a playbook YAML file.
+The first required param is the path to a `<playbook>` YAML file.
 
-The second optional param describes a remote SSH connection. If no SSH
-`--private-key` is provided, will ask for SSH password.
+The second optional param describes a `[remote]` SSH connection:
+`<user>@<host>:<port> [--private-key=<path>]`. If no `--private-key` is
+provided, will ask for SSH password.
 
-May ask for *become* password, or you can put it to the `.become` file at the
-project root.
+May also ask for *become* password for some Ansible tasks, or you can put it to
+the `.become` file at the project root.
 
-# Ansible roles
+# List available units
 
-`an roles` lists available single roles in the Ansible galaxy and documented
-roles in collections.
+```bash
+# List roles in the Ansible galaxy and documented roles in collections
+an roles
 
-Use roles within a collection or from Ansible galaxy.
+# List Ansible collections
+an collections
+```
 
 # Ansible docs
 
-Usage: `an doc [options]`
-
-## Examples
-
 ```bash
-# Ansible docs help
+# Usage
+an doc <options>
+
+# Examples
+
+# Help
 an doc --help
 an doc -h
 
@@ -36,6 +41,6 @@ an doc -h
 an doc --list
 an doc -l
 
-# Git plugin docs
+# See docs about the Git plugin
 an doc ansible.builtin.git
 ```

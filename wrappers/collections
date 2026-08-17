@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# List available Ansible collections.
+
+. "$anroot/lib/ansible.sh"
+
+ensure_ansible
+# TODO: Configure the Ansible instead of passing `-p <...>` arg.
+ansible-galaxy collection list -p "$anroot/ansible_collections"

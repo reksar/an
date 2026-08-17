@@ -1,7 +1,29 @@
 #!/bin/bash
 
 cat << EOF
-Ansible docs:
+The Ansible wrapper.
 
-  an doc [options]
+Run <playbook> by specifying the path to a YAML file:
+
+  an <playbook> [remote]
+
+Use the Ansible role by its name:
+
+  # TODO
+  an <namespace>.<collection>.<role> [remote]
+
+Executes the Ansible tasks on either the localhost or a [remote] host via SSH:
+
+  <user>@<host>:<port> [--private-key=<path>]
+
+if the [--private-key] is not provided, the Ansible will ask for SSH password.
+
+Ansible doc CLI:
+
+  an doc <options>
+
+List available Ansible units:
+
+  an roles
+  an collections
 EOF
