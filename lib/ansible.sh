@@ -1,22 +1,35 @@
-anroot="$(cd "$(dirname $(readlink -f $BASH_SOURCE[0]))/.." && pwd)"
-
 . "$anroot/lib/python.sh"
 
 
-# Configure Ansible in the specified $venv path.
+# -----------------------------------------------------------------------------
+# Configure the Ansible in the specified Python venv using the env vars.
 #
 # Usage:
 #
-#   configure_ansible [venv]
+#   configure_ansible <venv>
 #
-# NOTE: The $venv arg is used to set the path only once in the local scope of
-# `ensure_ansible` function.
+# Arguments:
+#
+#   venv - Path to a Python venv when the Ansible needs to be configured.
+#
+# Globals:
+#
+#   anroot
+#
+# Outputs:
+#
+#   INFO
+#
+# See:
+#
+#   https://docs.ansible.com/ansible/latest/reference_appendices/config.html
+#
+#   `ansible-config dump`
+#
+# Default paths starts with '/home/<user>/.ansible' and '/usr/share/ansible'
+# and can be overridden or extended with the env vars.
+# -----------------------------------------------------------------------------
 configure_ansible() {
-
-  # See https://docs.ansible.com/ansible/latest/reference_appendices/config.html
-  #
-  # Default paths starts with '/home/<user>/.ansible' and '/usr/share/ansible',
-  # see `ansible-config dump`. They will be overridden with the env vars below.
 
   INFO "Configuring Ansible with env vars."
 
@@ -26,18 +39,28 @@ configure_ansible() {
   export ANSIBLE_HOME="$venv_site/ansible"
 
   local ansible_collections="$ANSIBLE_HOME/collections"
-  local lib="$anroot/lib"
-  export ANSIBLE_COLLECTIONS_PATH="$ansible_collections:$lib"
-
-  local uws_collection="$lib/ansible_collections/local/anroot"
-
-  local default_roles_paths="$ANSIBLE_HOME/roles:/usr/share/ansible/roles"
-  local default_roles_paths+=":/etc/ansible/roles"
-  local uws_roles_path="$uws_collection/roles"
-  export ANSIBLE_ROLES_PATH="$uws_roles_path:$default_roles_paths"
+  export ANSIBLE_COLLECTIONS_PATH="$ansible_collections:$anroot"
 }
 
 
+# -----------------------------------------------------------------------------
+# Ensure the Ansible installed in the Python venv at the project root.
+#
+# Usage:
+#
+#   ensure_ansible
+#
+# Globals:
+#
+#   anroot
+#
+# Returns:
+#
+# Outputs:
+#
+#   INFO
+#   OK or ERR
+# -----------------------------------------------------------------------------
 ensure_ansible() {
 
   local venv="$anroot/.venv"
