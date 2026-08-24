@@ -1,9 +1,0 @@
-#!/bin/bash
-
-# Wrapper for `ansible-doc`.
-
-anroot="$(cd "$(dirname $(readlink -f "$BASH_SOURCE[0]"))/.." && pwd)"
-
-. "$anroot/lib/ansible.sh"
-
-ensure_ansible && ansible-doc $@

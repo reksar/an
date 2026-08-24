@@ -1,9 +1,0 @@
-#!/bin/bash
-
-# List available single roles and roles inside collections.
-
-. "$anroot/lib/ansible.sh"
-
-ensure_ansible
-ansible-galaxy role list
-ansible-doc --type role --list | grep --invert-match '^\s'

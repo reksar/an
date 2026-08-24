@@ -1,0 +1,10 @@
+#!/bin/bash
+# -----------------------------------------------------------------------------
+# List Ansible roles.
+# -----------------------------------------------------------------------------
+
+# List single roles.
+ansible-galaxy role list
+
+# List documented roles within collections.
+ansible-doc --type role --list | grep --invert-match '^\s'

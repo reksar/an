@@ -1,8 +1,0 @@
-#!/bin/bash
-
-# List available Ansible collections.
-
-. "$anroot/lib/ansible.sh"
-
-ensure_ansible
-ansible-galaxy collection list

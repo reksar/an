@@ -1,34 +1,47 @@
 #!/bin/bash
+# -----------------------------------------------------------------------------
+# Entry point. A wrapper for Ansible adapters. Selects the corresponding
+# adapter based on the first param $1. Then inits Ansible in the local Python
+# venv in the project root dir and passes the remaining params to the adapter.
+# -----------------------------------------------------------------------------
 
-# Entry point for delegating to the corresponding Ansible wrapper.
-
-# If no params or the first param starts with "-", expected "--help" or "-h".
-if [[ -z $1 ]] || [[ $1 == -* ]]; then
-  readonly wrapper="usage"
-
-# If the first param is an existing file.
-elif [[ -f "$1" ]]; then
-  readonly wrapper="playbook"
-
-elif [[ "$1" == "doc" ]]; then
-  readonly wrapper="doc"
-  # Prevent forwarding the first param "doc" to wrapper. All remaining params
-  # will be forwarded to `ansible-doc`.
-  shift
-
-# Some wrappers to list the Ansible units.
-elif [[ "$1" == "roles" ]]; then
-  readonly wrapper="roles"
-elif [[ "$1" == "collections" ]]; then
-  readonly wrapper="collections"
-
-else
-  # TODO
-  readonly wrapper="role"
-fi
 
 # Root dir of the current project.
 readonly anroot="$(cd $(dirname $(readlink -f $BASH_SOURCE[0])) && pwd)"
 export anroot
 
-"$anroot/wrappers/$wrapper" $@
+
+# Select adapter {{{
+#
+# The first param $1 determines which adapter should be used.
+
+# If no params or $1 starts with '-' (expected '--help' or '-h').
+if [[ -z $1 ]] || [[ $1 == -* ]]; then
+  readonly adapter="usage"
+
+# If the first param is an existing file.
+elif [[ -f "$1" ]]; then
+  readonly adapter="playbook"
+
+# If the first param is an adapter name.
+elif [[ -f "$anroot/adapters/$1" ]]; then
+  readonly adapter="$1"
+
+else
+  # TODO
+  readonly adapter="role"
+fi
+# Select adapter }}}
+
+
+# Trunc the first param. All remaining params will be forwarded to adapter.
+shift
+
+
+# Init Ansible {{{
+. "$anroot/lib/ansible.sh"
+ensure_ansible || exit
+# Init Ansible }}}
+
+
+"$anroot/adapters/$adapter" $@
