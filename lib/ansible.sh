@@ -25,9 +25,6 @@
 #   https://docs.ansible.com/ansible/latest/reference_appendices/config.html
 #
 #   `ansible-config dump`
-#
-# Default paths starts with '/home/<user>/.ansible' and '/usr/share/ansible'
-# and can be overridden or extended with the env vars.
 # -----------------------------------------------------------------------------
 configure_ansible() {
 
@@ -35,11 +32,14 @@ configure_ansible() {
 
   local venv="$1"
   local venv_python="$(ls $venv/lib)"
-  local venv_site="$venv/$venv_python/site-packages"
-  export ANSIBLE_HOME="$venv_site/ansible"
+  ANSIBLE_HOME="$venv/$venv_python/site-packages/ansible"
+  export ANSIBLE_HOME
 
-  local ansible_collections="$ANSIBLE_HOME/collections"
-  export ANSIBLE_COLLECTIONS_PATH="$ansible_collections:$anroot"
+  ANSIBLE_COLLECTIONS_PATH="$ANSIBLE_HOME/collections"
+  ANSIBLE_COLLECTIONS_PATH+=":$HOME/.ansible/collections"
+  ANSIBLE_COLLECTIONS_PATH+=":/usr/share/ansible/collections"
+  ANSIBLE_COLLECTIONS_PATH+=":$anroot"
+  export ANSIBLE_COLLECTIONS_PATH
 }
 
 
@@ -55,6 +55,8 @@ configure_ansible() {
 #   anroot
 #
 # Returns:
+#
+#   0..3 RC
 #
 # Outputs:
 #
