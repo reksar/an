@@ -40,6 +40,7 @@ configure_ansible() {
   ANSIBLE_COLLECTIONS_PATH+=":/usr/share/ansible/collections"
   ANSIBLE_COLLECTIONS_PATH+=":$anroot"
   export ANSIBLE_COLLECTIONS_PATH
+  OK "Ansible env is configured."
 }
 
 
