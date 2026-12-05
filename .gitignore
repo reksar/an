@@ -1,2 +1,3 @@
 .venv
 .become
+ansible_collections
