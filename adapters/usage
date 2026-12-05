@@ -4,29 +4,26 @@
 # -----------------------------------------------------------------------------
 
 cat << EOF
-The Ansible wrapper.
 
-Run <playbook> by specifying the path to a YAML file:
+The Ansible wrapper for running tasks via:
 
-  an <playbook> [remote]
+  an <tasks> [remote]
 
-Use the Ansible role by its name:
+Tasks should be either the path to a playbook YAML file, or the Ansible role
+specified in format <namespace>.<collection>.<role>
 
-  # TODO
-  an <namespace>.<collection>.<role> [remote]
+Optionally you can specify a remote SSH connection as
+<user>@<host>:<port> [--private-key=<path>]
 
-Executes the Ansible tasks on either the localhost or a [remote] host via SSH:
+If the private key is not provided, will ask for SSH password.
 
-  <user>@<host>:<port> [--private-key=<path>]
-
-if the [--private-key] is not provided, the Ansible will ask for SSH password.
-
-Ansible doc CLI:
-
-  an doc <options>
-
-List available Ansible units:
+List available units:
 
   an roles
   an collections
+
+ansible-doc wrapper:
+
+  an doc <options>
+
 EOF
