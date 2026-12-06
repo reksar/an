@@ -1,25 +1,25 @@
 #!/bin/bash
+# -----------------------------------------------------------------------------
+# The Ansible wrapper to run the specified playbook.
+#
+# The required param $1 is the path to a playbook YAML file.
+#
+# The option $2 describe a remote SSH connection:
+#
+#   <user>@<host>:[port]
+#
+# There is also $3 option for using the SSH key:
+#
+#   --private-key=<path>
+#
+# If the $2 option is passed but the $3 SSH key is not provided, will ask for
+# SSH password.
+# -----------------------------------------------------------------------------
 
-# The Ansible wrapper to run a specified playbook:
-#
-#   run/playbook [playbook] {remote}
-#
-# The first required param is a path to a [playbook] YAML file.
-#
-# If the second param is in format of connection to a {remote} host, it will be
-# converted into the related Ansible SSH connection params. The {remote} can be
-# set as:
-#
-#   <user>@<host>:<port> {--private-key=<path>}
-#
-# If no SSH `--private-key` is provided, will ask for SSH password.
-#
-# Uses the .become file or asks for become password.
-
-. "$anroot/lib/ansible.sh"
+. "$anroot/lib/msg.sh"
 
 
-# At least one param is required.
+# At least one param should be passed.
 readonly playbook="$1"
 
 if [[ ! -f "$playbook" ]]
@@ -29,7 +29,7 @@ then
 fi
 
 
-# Connection {{{
+# Remote connection {{{
 readonly remote="${2:-}"
 
 if [[ -z $remote ]]
@@ -50,7 +50,7 @@ else
 
   readonly connection="--connection=ssh --inventory=$host, --user=$user $auth"
 fi
-# Connection }}}
+# Remote connection {{{
 
 
 # Become password {{{
@@ -71,5 +71,4 @@ fi
 
 
 INFO "Running the Ansible playbook '$playbook'."
-
-ensure_ansible && ansible-playbook $become $connection "$playbook"
+ansible-playbook $become $connection "$playbook"

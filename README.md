@@ -1,4 +1,4 @@
-The Ansible wrapper for running a playbook ~~or role~~ (TODO). Helps to focus
+The Ansible wrapper for running a playbook or role. Helps to focus
 on the tasks in YAML instead of configuring the Ansible itself.
 
 # Ansible tasks
@@ -9,12 +9,11 @@ You can add an Ansible collection to either
 `~/.ansible/collections/ansible_collections/<collection>` or
 `./ansible_collections/<collection>`.
 
-After that it should appear in the `an collections` list.
-
 ## Playbooks
 
-Playbook is a single YAML file. It can be in a
-`<namespace>/<collection>/playbooks/` or anywhere else.
+Playbook is a single YAML file.
+An Ansible collection can contain `<namespace>/<collection>/playbooks/`,
+but a playbook can be a separate file in an arbitrary location.
 
 ## List available units
 
@@ -22,7 +21,7 @@ Playbook is a single YAML file. It can be in a
 # List Ansible collections
 an collections
 
-# List roles in the Ansible galaxy and documented roles in collections
+# List Ansible roles, that are documented with <role>/meta/main.yml
 an roles 
 ```
 

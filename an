@@ -1,7 +1,7 @@
 #!/bin/bash
 # -----------------------------------------------------------------------------
 # Entry point. A wrapper for Ansible adapters. Selects the corresponding
-# adapter based on the first param $1. Then inits Ansible in the local Python
+# adapter related to the first param $1. Then inits Ansible in the local Python
 # venv in the project root dir and passes the remaining params to the adapter.
 # -----------------------------------------------------------------------------
 
@@ -18,24 +18,21 @@ export anroot
 # If no params or $1 starts with '-' (expected '--help' or '-h').
 if [[ -z $1 ]] || [[ $1 == -* ]]; then
   readonly adapter="usage"
+  shift
+
+# If the first param is an adapter name.
+elif [[ -f "$anroot/adapters/$1" ]]; then
+  readonly adapter="$1"
+  shift
 
 # If the first param is an existing file.
 elif [[ -f "$1" ]]; then
   readonly adapter="playbook"
 
-# If the first param is an adapter name.
-elif [[ -f "$anroot/adapters/$1" ]]; then
-  readonly adapter="$1"
-
 else
-  # TODO
   readonly adapter="role"
 fi
 # Select adapter }}}
-
-
-# Trunc the first param. All remaining params will be forwarded to adapter.
-shift
 
 
 # Init Ansible {{{
