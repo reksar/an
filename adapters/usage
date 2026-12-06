@@ -1,28 +1,27 @@
 #!/bin/bash
 # -----------------------------------------------------------------------------
-# Print the `an` wrapper usage to stdout.
+# Print the `an` CLI help to stdout.
 # -----------------------------------------------------------------------------
 
 cat << EOF
 
-The Ansible wrapper for running tasks via:
+The Ansible wrapper for running tasks:
 
-  an <tasks> [remote]
+  an <playbook> [remote]
+  an <namespace>.<collection>.<role> [remote]
 
-Tasks should be either the path to a playbook YAML file, or the Ansible role
-specified in format <namespace>.<collection>.<role>
+You can specify a [remote] SSH connection as:
 
-Optionally you can specify a remote SSH connection as
-<user>@<host>:<port> [--private-key=<path>]
+  <user>@<host>:<port> [--private-key=<path>]
 
 If the private key is not provided, will ask for SSH password.
 
 List available units:
 
-  an roles
   an collections
+  an roles
 
-ansible-doc wrapper:
+The ansible-doc wrapper:
 
   an doc <options>
 
