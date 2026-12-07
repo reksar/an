@@ -7,14 +7,16 @@ cat << EOF
 
 The Ansible wrapper for running tasks:
 
-  an <playbook> [remote]
-  an <namespace>.<collection>.<role> [remote]
+  an <playbook> [connection] [options...]
+  an <namespace>.<collection>.<role> [connection] [options...]
 
-You can specify a [remote] SSH connection as:
+You can set the SSH connection as:
 
   <user>@<host>:<port> [--private-key=<path>]
 
-If the private key is not provided, will ask for SSH password.
+Will ask for SSH password if --private-key is ommited.
+
+Other options should be compatible with the ansible-playbook.
 
 List available units:
 

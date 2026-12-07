@@ -1,0 +1,5 @@
+---
+- name: "Use the Ansible role {{ role }}"
+  hosts: "all"
+  roles:
+    - "{{ role }}"

@@ -1,5 +1,11 @@
 #!/bin/bash
 # -----------------------------------------------------------------------------
-# Run the specified Ansible role.
+# Use the specified Ansible role by running the special playbook.
 # -----------------------------------------------------------------------------
-echo TODO
+
+readonly playbook="$anroot/adapters/role.yml"
+
+readonly role=$1
+shift
+
+"$anroot/adapters/playbook" "$playbook" $@ --extra-vars="role=$role"

@@ -1,19 +1,14 @@
 #!/bin/bash
 # -----------------------------------------------------------------------------
-# The Ansible wrapper to run the specified playbook.
+# The main Ansible wrapper to run a playbook.
 #
-# The required param $1 is the path to a playbook YAML file.
+# Requires the param $1 - the path to a playbook YAML file.
 #
-# The option $2 describe a remote SSH connection:
+# Options $2 and $3 can describe SSH connection and key:
 #
-#   <user>@<host>:[port]
+#   <user>@<host>:[port] --private-key=<path>
 #
-# There is also $3 option for using the SSH key:
-#
-#   --private-key=<path>
-#
-# If the $2 option is passed but the $3 SSH key is not provided, will ask for
-# SSH password.
+# If the SSH key $3 is not provided, will ask for SSH password.
 # -----------------------------------------------------------------------------
 
 . "$anroot/lib/msg.sh"
@@ -21,6 +16,7 @@
 
 # At least one param should be passed.
 readonly playbook="$1"
+shift
 
 if [[ ! -f "$playbook" ]]
 then
@@ -29,28 +25,34 @@ then
 fi
 
 
-# Remote connection {{{
-readonly remote="${2:-}"
-
-if [[ -z $remote ]]
+# Connection {{{
+if [[ "${1:-}" == *@* ]]
 then
-  readonly connection="--connection=local --inventory=localhost,"
-else
 
-  if [[ "$remote" == *@* ]]
+  readonly ssh="$1"
+  shift
+  readonly user="${ssh%%@*}"
+  readonly host="${ssh##*@}"
+
+  if [[ -z $user || -z $host ]]
   then
-    readonly user="${remote%%@*}"
-  else
-    ERR "Cannot parse the user for SSH connection."
+    ERR "Cannot parse the SSH connection: '$ssh'."
     exit 1
   fi
 
-  readonly host="${remote##*@}"
-  readonly auth="${3:---ask-pass}"
+  if [[ "$1" == --private-key=* ]]
+  then
+    readonly auth="$1"
+    shift
+  else
+    readonly auth="--ask-pass"
+  fi
 
   readonly connection="--connection=ssh --inventory=$host, --user=$user $auth"
+else
+  readonly connection="--connection=local --inventory=localhost,"
 fi
-# Remote connection {{{
+# Connection }}}
 
 
 # Become password {{{
@@ -71,4 +73,4 @@ fi
 
 
 INFO "Running the Ansible playbook '$playbook'."
-ansible-playbook $become $connection "$playbook"
+ansible-playbook $become $connection "$playbook" $@

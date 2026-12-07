@@ -28,19 +28,23 @@ an roles
 ## Run tasks
 
 ```bash
-an <tasks> [remote]
+an <tasks> [connection] [options...]
 ```
 
 The first param is required and should be either the path to a playbook YAML
 file, or the Ansible role specified in format
 `<namespace>.<collection>.<role>`.
 
-The second optional param describes a remote SSH connection in format
-`<user>@<host>:<port> [--private-key=<path>]`. If  `--private-key` is not
-provided, will ask for SSH password.
+Tasks can be followed by the option that describes the SSH `connection`:
+`<user>@<host>:<port> [--private-key=<path>]`. If  `--private-key` is ommited,
+will ask for SSH password.
 
-May also ask for *become* password for some Ansible tasks. You can enter it
-interactively or put it to the `.become` file at the project root.
+Other `options` can be any options compatible with the `ansible-playbook`
+(even for the roles).
+
+Some Ansible tasks may require a *become* password. You can put it to the
+`.become` file at the project root, otherwise Ansible will ask for it during
+tasks execution.
 
 # Ansible docs
 
