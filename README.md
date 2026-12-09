@@ -25,7 +25,7 @@ an collections
 an roles 
 ```
 
-## Run tasks
+## Execute
 
 ```bash
 an <tasks> [connection] [options...]
@@ -67,3 +67,12 @@ an doc -l
 # View the Git plugin doc
 an doc ansible.builtin.git
 ```
+
+# Extra vars
+
+These vars will be passed to Asible playbook or role.
+
+## HOME
+
+The `{{ ansible_env.HOME }}` is deprecated and new format is longer:
+`{{ ansible_facts['env']['HOME'] }}`. Therefore I add the alternate `HOME` var.

@@ -72,5 +72,8 @@ fi
 # Become password }}}
 
 
+readonly extra_vars="HOME='$HOME'"
+
+
 INFO "Running the Ansible playbook '$playbook'."
-ansible-playbook $become $connection "$playbook" $@
+ansible-playbook $become $connection "$playbook" --extra-vars="$extra_vars" $@
